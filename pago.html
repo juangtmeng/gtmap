@@ -36,6 +36,14 @@
     .calendly-cta p { font-size: 0.82rem; color: #94a3b8; margin-bottom: 6px; }
     .calendly-cta a { font-size: 0.88rem; font-weight: 600; color: #3b82f6; text-decoration: none; }
     .calendly-cta a:hover { text-decoration: underline; }
+    .cortesia { text-align: center; margin-top: 6px; }
+    .cortesia-link { font-size: 0.82rem; color: #64748b; text-decoration: underline; cursor: pointer; background: none; border: none; font-family: inherit; }
+    .cortesia-box { display: none; gap: 8px; margin-top: 10px; }
+    .cortesia-box.show { display: flex; }
+    .cortesia-box input { flex: 1; min-width: 0; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.92rem; font-family: inherit; text-transform: uppercase; }
+    .cortesia-box input:focus { outline: 2px solid #009ee3; outline-offset: 1px; }
+    .cortesia-box button { padding: 11px 16px; border: none; border-radius: 10px; background: #1e293b; color: white; font-weight: 700; font-size: 0.9rem; font-family: inherit; cursor: pointer; white-space: nowrap; }
+    .cortesia-box button:disabled { opacity: 0.5; cursor: not-allowed; }
     .err { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; padding: 10px 14px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 14px; display: none; }
   </style>
 </head>
@@ -70,6 +78,15 @@
     <button class="btn btn-ls" id="btnLs" disabled>
       Pagar con tarjeta (USD) <span class="soon">próximamente</span>
     </button>
+
+    <div class="cortesia">
+      <button type="button" class="cortesia-link" id="cortesiaLink" onclick="abrirCortesia()">¿Tienes un código?</button>
+      <div class="cortesia-box" id="cortesiaBox">
+        <input type="text" id="cortesiaInput" placeholder="Tu código" autocomplete="off" aria-label="Código de cortesía"
+               onkeydown="if(event.key==='Enter'){aplicarCortesia();}">
+        <button type="button" id="cortesiaBtn" onclick="aplicarCortesia()">Aplicar</button>
+      </div>
+    </div>
 
     <div class="guarantee">
       <b>Garantía:</b> si el informe no te sirve, te devolvemos el 100%. Sin vueltas.
@@ -113,6 +130,34 @@
 
   function abrirCalendly() {
     window.open(CALENDLY_URL, '_blank');
+  }
+
+  function abrirCortesia() {
+    document.getElementById('cortesiaBox').classList.add('show');
+    document.getElementById('cortesiaLink').style.display = 'none';
+    document.getElementById('cortesiaInput').focus();
+  }
+
+  // Canjea un código de cortesía: si es válido, el informe se genera sin pasar por el pago.
+  async function aplicarCortesia() {
+    document.getElementById('err').style.display = 'none';
+    if (!sid) { showErr('No encontramos tu sesión. Vuelve a empezar el formulario.'); return; }
+    const codigo = document.getElementById('cortesiaInput').value.trim();
+    if (!codigo) { showErr('Ingresa un código.'); return; }
+    const btn = document.getElementById('cortesiaBtn');
+    btn.disabled = true;
+    btn.textContent = 'Validando…';
+    try {
+      const res = await fetch(WORKER_URL + '/cortesia?sid=' + encodeURIComponent(sid) + '&codigo=' + encodeURIComponent(codigo));
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+      if (!data.ok) throw new Error('No pudimos validar el código.');
+      window.location.href = 'gracias.html?sid=' + encodeURIComponent(sid);
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Aplicar';
+      showErr(err.message);
+    }
   }
 
   async function mpPagar() {
