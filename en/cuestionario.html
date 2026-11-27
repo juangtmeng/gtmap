@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questionnaire · GTM Framework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#F4EFE6;--bg-2:#ECE4D5;--paper:#FBF8F2;--ink:#1B1815;--ink-soft:#5C544A;
+      --ink-faint:#8A8175;--pine:#1F4D3F;--pine-2:#2C6B56;--red:#A93726;
+      --line:rgba(27,24,21,.13);--line-strong:rgba(27,24,21,.22);--shadow:0 22px 50px -28px rgba(31,40,33,.45);
+      --display:"Fraunces",Georgia,serif;--sans:"Hanken Grotesk",-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); min-height: 100vh; -webkit-font-smoothing:antialiased; }
+    .hero {
+      background: linear-gradient(135deg, #0f2e25 0%, var(--pine) 100%);
+      color: #F4EFE6;
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+    .hero h1 { font-family: var(--display); font-weight: 500; font-size: clamp(1.5rem,3.4vw,2rem); letter-spacing:-.01em; margin-bottom: 10px; }
+    .hero p { font-family: var(--mono); font-size: 0.8rem; letter-spacing:.03em; color: #C7D2C0; max-width: 480px; margin: 0 auto; line-height: 1.7; }
+    .container { max-width: 600px; margin: -20px auto 64px; padding: 0 16px; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      box-shadow: var(--shadow);
+      padding: 34px 30px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--mono); font-size: 0.7rem; font-weight: 500; text-transform: uppercase;
+      letter-spacing: 0.14em; color: var(--pine); margin-bottom: 24px;
+    }
+    .question { margin-bottom: 26px; }
+    .question-label { font-family: var(--display); font-size: 1.08rem; font-weight: 500; line-height:1.25; color: var(--ink); margin-bottom: 10px; display: block; }
+    .question-desc { font-size: 0.86rem; color: var(--ink-soft); margin-bottom: 12px; font-weight: 400; line-height:1.5; }
+    .options-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .option-card {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 15px; border: 1px solid var(--line-strong);
+      border-radius: 2px; cursor: pointer; background: var(--bg);
+      transition: all 0.15s; user-select: none;
+    }
+    .option-card:hover { border-color: var(--pine-2); background: var(--bg-2); }
+    .option-card.selected { border-color: var(--pine); background: rgba(31,77,63,.06); }
+    .option-dot {
+      width: 16px; height: 16px; border: 2px solid var(--ink-faint); border-radius: 50%;
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .option-card.selected .option-dot { border-color: var(--pine); background: var(--pine); }
+    .option-card.selected .option-dot::after {
+      content: ''; width: 5px; height: 5px; background: #F4EFE6; border-radius: 50%;
+    }
+    .option-card.multi.selected { border-color: var(--pine); background: rgba(31,77,63,.06); }
+    .option-check {
+      width: 16px; height: 16px; border: 2px solid var(--ink-faint); border-radius: 3px;
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .option-card.multi.selected .option-check {
+      border-color: var(--pine); background: var(--pine);
+    }
+    .option-card.multi.selected .option-check::after {
+      content: '✓'; font-size: 10px; color: #F4EFE6; font-weight: 700;
+    }
+    .option-label { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+    textarea {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 2px;
+      font-size: 0.92rem; font-family: inherit; color: var(--ink); resize: vertical; background: var(--bg);
+      min-height: 92px; outline: none; transition: border-color 0.15s;
+    }
+    textarea:focus { border-color: var(--pine); box-shadow: 0 0 0 3px rgba(31,77,63,0.1); }
+    textarea::placeholder { color: var(--ink-faint); }
+    .divider { height: 1px; background: var(--line); margin: 8px 0 24px; }
+    .vertical-section { display: none; }
+    .vertical-section.visible { display: block; }
+    .submit-btn {
+      width: 100%; padding: 16px; background: var(--pine); color: #F4EFE6; border: none;
+      border-radius: 2px; font-size: 1rem; font-weight: 600; font-family: var(--sans);
+      cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .submit-btn:hover { background: var(--ink); transform: translateY(-2px); }
+    .submit-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .spinner {
+      width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.35);
+      border-top-color: #fff; border-radius: 50%;
+      animation: spin 0.7s linear infinite; display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error-msg {
+      background: #fbeae7; border: 1px solid #e8c4bc; color: var(--red);
+      padding: 11px 15px; border-radius: 2px; font-size: 0.85rem; font-family: var(--mono);
+      margin-bottom: 16px; display: none;
+    }
+    .required-note { font-size: 0.78rem; color: var(--ink-faint); margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Tell us more about your company</h1>
+  <p>10 questions · 4-6 minutes · When you finish, your audit + GTM Framework is ready to generate.</p>
+</div>
+
+<div class="container">
+  <div class="card">
+    <div class="error-msg" id="errorMsg"></div>
+    <p class="section-title">Step 2 of 2 · Questionnaire</p>
+
+    <form id="cuestionarioForm" onsubmit="submitForm(event)">
+
+      <!-- CORE 1 -->
+      <div class="question">
+        <span class="question-label">1. What is your company's top priority for the next 12 months?</span>
+        <div class="options-grid" id="core1Group">
+          <label class="option-card" onclick="selectSingle('core_1', 'Grow revenue / scale', this)">
+            <span class="option-dot"></span>
+            <span class="option-label">Grow revenue / scale</span>
+          </label>
+          <label class="option-card" onclick="selectSingle('core_1', 'Organize and professionalize operations', this)">
+            <span class="option-dot"></span>
+            <span class="option-label">Organize and professionalize operations</span>
+          </label>
+          <label class="option-card" onclick="selectSingle('core_1', 'Open a new channel or segment', this)">
+            <span class="option-dot"></span>
+            <span class="option-label">Open a new channel or segment</span>
+          </label>
+          <label class="option-card" onclick="selectSingle('core_1', 'Improve profitability / cut costs', this)">
+            <span class="option-dot"></span>
+            <span class="option-label">Improve profitability / cut costs</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- CORE 2 -->
+      <div class="question">
+        <span class="question-label">2. Who is your best current customer?</span>
+        <span class="question-desc">The one who buys the most, renews or refers you. Be as specific as you can: this feeds directly into your ICPs.</span>
+        <textarea id="core_2" placeholder="e.g., Marketing agencies with 5-15 people in the US that sell performance services..." required maxlength="1000"></textarea>
+      </div>
+
+      <!-- CORE 3 -->
+      <div class="question">
+        <span class="question-label">3. Where do most of your new customers come from today? <span style="font-weight:400;font-size:0.82rem;color:#64748b">(max 2)</span></span>
+        <div class="options-grid" id="core3Group">
+          <label class="option-card multi" onclick="toggleMulti('core_3', 'Referrals / word of mouth', this, 2)">
+            <span class="option-check"></span>
+            <span class="option-label">Referrals / word of mouth</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_3', 'Organic content (Instagram, blog, SEO)', this, 2)">
+            <span class="option-check"></span>
+            <span class="option-label">Organic content (Instagram, blog, SEO)</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_3', 'Paid ads (Meta, Google, LinkedIn)', this, 2)">
+            <span class="option-check"></span>
+            <span class="option-label">Paid ads (Meta, Google, LinkedIn)</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_3', 'Outbound / cold prospecting', this, 2)">
+            <span class="option-check"></span>
+            <span class="option-label">Outbound / cold prospecting</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_3', 'Partnerships / alliances', this, 2)">
+            <span class="option-check"></span>
+            <span class="option-label">Partnerships / alliances</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_3', 'Marketplaces / platforms', this, 2)">
+            <span class="option-check"></span>
+            <span class="option-label">Marketplaces / platforms</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_3', 'Not sure which one is the main one', this, 2)">
+            <span class="option-check"></span>
+            <span class="option-label">Not sure which one is the main one</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- CORE 4 -->
+      <div class="question">
+        <span class="question-label">4. Which tools do you have running today?</span>
+        <div class="options-grid" id="core4Group">
+          <label class="option-card multi" onclick="toggleMulti('core_4', 'Google Analytics 4', this, 8)">
+            <span class="option-check"></span><span class="option-label">Google Analytics 4</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_4', 'Meta Pixel / Google Ads Pixel', this, 8)">
+            <span class="option-check"></span><span class="option-label">Meta Pixel / Google Ads Pixel</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_4', 'CRM (HubSpot, Pipedrive, Salesforce, other)', this, 8)">
+            <span class="option-check"></span><span class="option-label">CRM (HubSpot, Pipedrive, Salesforce, other)</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_4', 'Email marketing (Mailchimp, Brevo, Klaviyo, other)', this, 8)">
+            <span class="option-check"></span><span class="option-label">Email marketing (Mailchimp, Brevo, Klaviyo, other)</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_4', 'Automation (Make, Zapier, n8n)', this, 8)">
+            <span class="option-check"></span><span class="option-label">Automation (Make, Zapier, n8n)</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_4', 'WhatsApp Business + catalog', this, 8)">
+            <span class="option-check"></span><span class="option-label">WhatsApp Business + catalog</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_4', 'Google Search Console', this, 8)">
+            <span class="option-check"></span><span class="option-label">Google Search Console</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_4', 'None in particular', this, 8)">
+            <span class="option-check"></span><span class="option-label">None in particular</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- CORE 5 -->
+      <div class="question">
+        <span class="question-label">5. What do you feel is missing for you to grow? <span style="font-weight:400;font-size:0.82rem;color:#64748b">(max 2)</span></span>
+        <div class="options-grid" id="core5Group">
+          <label class="option-card multi" onclick="toggleMulti('core_5', 'Clarity on who we sell to', this, 2)">
+            <span class="option-check"></span><span class="option-label">Clarity on who we sell to</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_5', 'More lead volume / traffic', this, 2)">
+            <span class="option-check"></span><span class="option-label">More lead volume / traffic</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_5', 'A better conversion rate', this, 2)">
+            <span class="option-check"></span><span class="option-label">A better conversion rate</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_5', 'Retention / repeat purchase / renewal', this, 2)">
+            <span class="option-check"></span><span class="option-label">Retention / repeat purchase / renewal</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_5', 'Processes and systems', this, 2)">
+            <span class="option-check"></span><span class="option-label">Processes and systems</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_5', 'Team / available time', this, 2)">
+            <span class="option-check"></span><span class="option-label">Team / available time</span>
+          </label>
+          <label class="option-card multi" onclick="toggleMulti('core_5', 'Deciding which channel to prioritize', this, 2)">
+            <span class="option-check"></span><span class="option-label">Deciding which channel to prioritize</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- SAAS SECTION -->
+      <div class="vertical-section" id="saasSection">
+        <p class="section-title">SaaS-specific questions</p>
+
+        <div class="question">
+          <span class="question-label">Does your company have a single platform or several business units?</span>
+          <span class="question-desc">This determines whether we build one GTM system or an expanded one per unit, combining strategies where they complement each other.</span>
+          <div class="options-grid" id="saasUdnGroup">
+            <label class="option-card" onclick="selectSingle('saas_udn', 'single', this); toggleUdnLista(false)"><span class="option-dot"></span><span class="option-label">A single platform / product</span></label>
+            <label class="option-card" onclick="selectSingle('saas_udn', 'multi', this); toggleUdnLista(true)"><span class="option-dot"></span><span class="option-label">Several business units</span></label>
+          </div>
+          <div id="udnListaWrap" style="display:none;margin-top:10px">
+            <textarea id="saas_udn_lista" placeholder="Name each business unit, one per line (e.g., Scheduling platform, Data consulting, Staff augmentation...)" style="min-height:70px"></textarea>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">6. What is your company's recurring revenue range?</span>
+          <div class="options-grid" id="saas1Group">
+            <label class="option-card" onclick="selectSingle('saas_1', '< $10K MRR', this)"><span class="option-dot"></span><span class="option-label">&#60; $10K MRR ($120K ARR)</span></label>
+            <label class="option-card" onclick="selectSingle('saas_1', '$10K – $50K MRR', this)"><span class="option-dot"></span><span class="option-label">$10K – $50K MRR</span></label>
+            <label class="option-card" onclick="selectSingle('saas_1', '$50K – $200K MRR', this)"><span class="option-dot"></span><span class="option-label">$50K – $200K MRR</span></label>
+            <label class="option-card" onclick="selectSingle('saas_1', '$200K+ MRR', this)"><span class="option-dot"></span><span class="option-label">$200K+ MRR ($2.4M+ ARR)</span></label>
+            <label class="option-card" onclick="selectSingle('saas_1', 'Prefer not to say', this)"><span class="option-dot"></span><span class="option-label">Prefer not to say</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">7. How do you sell your product today?</span>
+          <div class="options-grid" id="saas2Group">
+            <label class="option-card" onclick="selectSingle('saas_2', 'Freemium', this)"><span class="option-dot"></span><span class="option-label">Freemium (free plan + upgrade)</span></label>
+            <label class="option-card" onclick="selectSingle('saas_2', 'Free trial', this)"><span class="option-dot"></span><span class="option-label">Free trial (limited trial, then paid)</span></label>
+            <label class="option-card" onclick="selectSingle('saas_2', 'Demo + sales', this)"><span class="option-dot"></span><span class="option-label">Demo + sales (call required)</span></label>
+            <label class="option-card" onclick="selectSingle('saas_2', 'Hybrid', this)"><span class="option-dot"></span><span class="option-label">Hybrid (trial + demo depending on segment)</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">8. What is your approximate monthly churn?</span>
+          <div class="options-grid" id="saas3Group">
+            <label class="option-card" onclick="selectSingle('saas_3', '< 2%', this)"><span class="option-dot"></span><span class="option-label">&#60; 2% (very low)</span></label>
+            <label class="option-card" onclick="selectSingle('saas_3', '2% – 5%', this)"><span class="option-dot"></span><span class="option-label">2% – 5% (healthy)</span></label>
+            <label class="option-card" onclick="selectSingle('saas_3', '5% – 10%', this)"><span class="option-dot"></span><span class="option-label">5% – 10% (needs review)</span></label>
+            <label class="option-card" onclick="selectSingle('saas_3', '> 10%', this)"><span class="option-dot"></span><span class="option-label">> 10% (critical)</span></label>
+            <label class="option-card" onclick="selectSingle('saas_3', 'Not measured', this)"><span class="option-dot"></span><span class="option-label">I don't track it consistently</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">9. How does your acquisition mainly work?</span>
+          <div class="options-grid" id="saas4Group">
+            <label class="option-card" onclick="selectSingle('saas_4', 'Product-Led Growth', this)"><span class="option-dot"></span><span class="option-label">Product-Led Growth (the product sells itself)</span></label>
+            <label class="option-card" onclick="selectSingle('saas_4', 'Sales-Led', this)"><span class="option-dot"></span><span class="option-label">Sales-Led (demos, negotiation)</span></label>
+            <label class="option-card" onclick="selectSingle('saas_4', 'Marketing-Led', this)"><span class="option-dot"></span><span class="option-label">Marketing-Led (content and ads generate demand)</span></label>
+            <label class="option-card" onclick="selectSingle('saas_4', 'Hybrid', this)"><span class="option-dot"></span><span class="option-label">Hybrid</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">10. Where is your biggest funnel friction today?</span>
+          <div class="options-grid" id="saas5Group">
+            <label class="option-card" onclick="selectSingle('saas_5', 'Lead generation / qualified traffic', this)"><span class="option-dot"></span><span class="option-label">Lead generation / qualified traffic</span></label>
+            <label class="option-card" onclick="selectSingle('saas_5', 'User activation', this)"><span class="option-dot"></span><span class="option-label">User activation</span></label>
+            <label class="option-card" onclick="selectSingle('saas_5', 'Trial/free → paid conversion', this)"><span class="option-dot"></span><span class="option-label">Trial/free → paid conversion</span></label>
+            <label class="option-card" onclick="selectSingle('saas_5', 'Retention / reducing churn', this)"><span class="option-dot"></span><span class="option-label">Retention / reducing churn</span></label>
+            <label class="option-card" onclick="selectSingle('saas_5', 'Expansion / upsell', this)"><span class="option-dot"></span><span class="option-label">Expansion / upsell</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONSULTORÍA SECTION -->
+      <div class="vertical-section" id="consSection">
+        <p class="section-title">Consulting-specific questions</p>
+
+        <div class="question">
+          <span class="question-label">6. What is your average deal size per project or retainer?</span>
+          <div class="options-grid" id="cons1Group">
+            <label class="option-card" onclick="selectSingle('cons_1', '< $5K', this)"><span class="option-dot"></span><span class="option-label">&#60; $5K per project/month</span></label>
+            <label class="option-card" onclick="selectSingle('cons_1', '$5K – $20K', this)"><span class="option-dot"></span><span class="option-label">$5K – $20K</span></label>
+            <label class="option-card" onclick="selectSingle('cons_1', '$20K – $50K', this)"><span class="option-dot"></span><span class="option-label">$20K – $50K</span></label>
+            <label class="option-card" onclick="selectSingle('cons_1', '$50K+', this)"><span class="option-dot"></span><span class="option-label">$50K+</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">7. From first contact to signature, how long does a sale take?</span>
+          <div class="options-grid" id="cons2Group">
+            <label class="option-card" onclick="selectSingle('cons_2', 'Less than 1 month', this)"><span class="option-dot"></span><span class="option-label">Less than 1 month</span></label>
+            <label class="option-card" onclick="selectSingle('cons_2', '1 – 3 months', this)"><span class="option-dot"></span><span class="option-label">1 – 3 months</span></label>
+            <label class="option-card" onclick="selectSingle('cons_2', '3 – 6 months', this)"><span class="option-dot"></span><span class="option-label">3 – 6 months</span></label>
+            <label class="option-card" onclick="selectSingle('cons_2', 'More than 6 months', this)"><span class="option-dot"></span><span class="option-label">More than 6 months</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">8. What is your main source of new clients today?</span>
+          <div class="options-grid" id="cons3Group">
+            <label class="option-card" onclick="selectSingle('cons_3', 'Referrals and word of mouth', this)"><span class="option-dot"></span><span class="option-label">Referrals and word of mouth</span></label>
+            <label class="option-card" onclick="selectSingle('cons_3', 'Personal content (LinkedIn, newsletter)', this)"><span class="option-dot"></span><span class="option-label">Personal content (LinkedIn, newsletter, podcast)</span></label>
+            <label class="option-card" onclick="selectSingle('cons_3', 'Networking / events', this)"><span class="option-dot"></span><span class="option-label">Networking / events</span></label>
+            <label class="option-card" onclick="selectSingle('cons_3', 'Outbound / direct prospecting', this)"><span class="option-dot"></span><span class="option-label">Outbound / direct prospecting</span></label>
+            <label class="option-card" onclick="selectSingle('cons_3', 'Strategic partners', this)"><span class="option-dot"></span><span class="option-label">Strategic partners</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">9. What % of sales depend on the founder?</span>
+          <div class="options-grid" id="cons4Group">
+            <label class="option-card" onclick="selectSingle('cons_4', '100%: only I sell', this)"><span class="option-dot"></span><span class="option-label">100%: only I sell</span></label>
+            <label class="option-card" onclick="selectSingle('cons_4', '70-90%: I sell and someone supports', this)"><span class="option-dot"></span><span class="option-label">70-90%: I sell and someone supports</span></label>
+            <label class="option-card" onclick="selectSingle('cons_4', '40-70%: I have a team but stay involved', this)"><span class="option-dot"></span><span class="option-label">40-70%: I have a team but stay involved</span></label>
+            <label class="option-card" onclick="selectSingle('cons_4', '&#60; 40%: I have an independent sales team', this)"><span class="option-dot"></span><span class="option-label">&#60; 40%: I have an independent sales team</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">10. How is your firm positioned today?</span>
+          <div class="options-grid" id="cons5Group">
+            <label class="option-card" onclick="selectSingle('cons_5', 'Generalist', this)"><span class="option-dot"></span><span class="option-label">Generalist (we work with any client)</span></label>
+            <label class="option-card" onclick="selectSingle('cons_5', 'Industry specialist', this)"><span class="option-dot"></span><span class="option-label">Industry specialist (legal, fintech, retail...)</span></label>
+            <label class="option-card" onclick="selectSingle('cons_5', 'Problem specialist', this)"><span class="option-dot"></span><span class="option-label">Problem specialist (growth, restructuring...)</span></label>
+            <label class="option-card" onclick="selectSingle('cons_5', 'In transition', this)"><span class="option-dot"></span><span class="option-label">In transition: looking for a niche</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ECOMMERCE SECTION -->
+      <div class="vertical-section" id="ecoSection">
+        <p class="section-title">E-commerce-specific questions</p>
+
+        <div class="question">
+          <span class="question-label">6. What is your average order value?</span>
+          <div class="options-grid" id="eco1Group">
+            <label class="option-card" onclick="selectSingle('eco_1', 'Low (< $50)', this)"><span class="option-dot"></span><span class="option-label">Low (&#60; $50)</span></label>
+            <label class="option-card" onclick="selectSingle('eco_1', 'Mid ($50 – $200)', this)"><span class="option-dot"></span><span class="option-label">Mid ($50 – $200)</span></label>
+            <label class="option-card" onclick="selectSingle('eco_1', 'High ($200 – $500)', this)"><span class="option-dot"></span><span class="option-label">High ($200 – $500)</span></label>
+            <label class="option-card" onclick="selectSingle('eco_1', 'Premium ($500+)', this)"><span class="option-dot"></span><span class="option-label">Premium ($500+)</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">7. How many orders per month does your store handle?</span>
+          <div class="options-grid" id="eco2Group">
+            <label class="option-card" onclick="selectSingle('eco_2', '< 50 orders/month', this)"><span class="option-dot"></span><span class="option-label">&#60; 50 orders/month</span></label>
+            <label class="option-card" onclick="selectSingle('eco_2', '50 – 200', this)"><span class="option-dot"></span><span class="option-label">50 – 200</span></label>
+            <label class="option-card" onclick="selectSingle('eco_2', '200 – 500', this)"><span class="option-dot"></span><span class="option-label">200 – 500</span></label>
+            <label class="option-card" onclick="selectSingle('eco_2', '500+', this)"><span class="option-dot"></span><span class="option-label">500+</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">8. What is your current conversion rate?</span>
+          <div class="options-grid" id="eco3Group">
+            <label class="option-card" onclick="selectSingle('eco_3', '< 0.5%', this)"><span class="option-dot"></span><span class="option-label">&#60; 0.5%</span></label>
+            <label class="option-card" onclick="selectSingle('eco_3', '0.5% – 1%', this)"><span class="option-dot"></span><span class="option-label">0.5% – 1%</span></label>
+            <label class="option-card" onclick="selectSingle('eco_3', '1% – 2%', this)"><span class="option-dot"></span><span class="option-label">1% – 2%</span></label>
+            <label class="option-card" onclick="selectSingle('eco_3', '> 2%', this)"><span class="option-dot"></span><span class="option-label">> 2%</span></label>
+            <label class="option-card" onclick="selectSingle('eco_3', 'Not measured', this)"><span class="option-dot"></span><span class="option-label">I don't track it today</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">9. What is your main sales channel today?</span>
+          <div class="options-grid" id="eco4Group">
+            <label class="option-card" onclick="selectSingle('eco_4', 'Own store (Shopify, WooCommerce, etc.)', this)"><span class="option-dot"></span><span class="option-label">Own store (Shopify, WooCommerce, etc.)</span></label>
+            <label class="option-card" onclick="selectSingle('eco_4', 'Instagram / social catalog', this)"><span class="option-dot"></span><span class="option-label">Instagram / social catalog</span></label>
+            <label class="option-card" onclick="selectSingle('eco_4', 'Direct messages (WhatsApp, SMS)', this)"><span class="option-dot"></span><span class="option-label">Direct messages (WhatsApp, SMS)</span></label>
+            <label class="option-card" onclick="selectSingle('eco_4', 'Amazon / marketplaces', this)"><span class="option-dot"></span><span class="option-label">Amazon / marketplaces</span></label>
+            <label class="option-card" onclick="selectSingle('eco_4', 'Balanced mix', this)"><span class="option-dot"></span><span class="option-label">Balanced mix</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">10. How concentrated are your sales during the year?</span>
+          <div class="options-grid" id="eco5Group">
+            <label class="option-card" onclick="selectSingle('eco_5', 'High (3-4 months account for over 50%)', this)"><span class="option-dot"></span><span class="option-label">High (3-4 months account for over 50%)</span></label>
+            <label class="option-card" onclick="selectSingle('eco_5', 'Medium (peaks, but spread out)', this)"><span class="option-dot"></span><span class="option-label">Medium (peaks, but spread out)</span></label>
+            <label class="option-card" onclick="selectSingle('eco_5', 'Low (fairly even all year)', this)"><span class="option-dot"></span><span class="option-label">Low (fairly even all year)</span></label>
+            <label class="option-card" onclick="selectSingle('eco_5', 'I don\'t have the data', this)"><span class="option-dot"></span><span class="option-label">I don't have the data</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- PYME / NEGOCIO LOCAL SECTION -->
+      <div class="vertical-section" id="pymeSection">
+        <p class="section-title">Local business-specific questions</p>
+
+        <div class="question">
+          <span class="question-label">6. What is your average sale or service ticket?</span>
+          <div class="options-grid" id="pyme1Group">
+            <label class="option-card" onclick="selectSingle('pyme_1', '< $50', this)"><span class="option-dot"></span><span class="option-label">Low (&#60; $50)</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_1', '$50 – $300', this)"><span class="option-dot"></span><span class="option-label">Mid ($50 – $300)</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_1', '$300 – $1,000', this)"><span class="option-dot"></span><span class="option-label">High ($300 – $1,000)</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_1', '$1,000+', this)"><span class="option-dot"></span><span class="option-label">Premium ($1,000+)</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">7. Where do most of your customers come from today?</span>
+          <div class="options-grid" id="pyme2Group">
+            <label class="option-card" onclick="selectSingle('pyme_2', 'Google / Maps', this)"><span class="option-dot"></span><span class="option-label">Google Search / Maps</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_2', 'Referrals / word of mouth', this)"><span class="option-dot"></span><span class="option-label">Referrals / word of mouth</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_2', 'Social media', this)"><span class="option-dot"></span><span class="option-label">Social media (Instagram, Facebook)</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_2', 'Storefront / signage / walk-ins', this)"><span class="option-dot"></span><span class="option-label">Storefront / signage / walk-ins</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_2', 'Paid ads', this)"><span class="option-dot"></span><span class="option-label">Paid ads (Google/Meta Ads)</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_2', 'Not sure', this)"><span class="option-dot"></span><span class="option-label">Not sure</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">8. How strong is your local competition in the area?</span>
+          <div class="options-grid" id="pyme3Group">
+            <label class="option-card" onclick="selectSingle('pyme_3', 'Heavy competition', this)"><span class="option-dot"></span><span class="option-label">Heavy: several strong competitors</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_3', 'Medium', this)"><span class="option-dot"></span><span class="option-label">Medium: some competitors</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_3', 'Light', this)"><span class="option-dot"></span><span class="option-label">Light: we're almost the only ones in the area</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">9. What % of your customers buy again or refer you?</span>
+          <div class="options-grid" id="pyme4Group">
+            <label class="option-card" onclick="selectSingle('pyme_4', 'High repeat/referral', this)"><span class="option-dot"></span><span class="option-label">High: most come back or refer</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_4', 'Medium', this)"><span class="option-dot"></span><span class="option-label">Medium: some come back</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_4', 'Low', this)"><span class="option-dot"></span><span class="option-label">Low: almost always new customers</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_4', 'Not measured', this)"><span class="option-dot"></span><span class="option-label">Not measured</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <span class="question-label">10. What is your biggest bottleneck today?</span>
+          <div class="options-grid" id="pyme5Group">
+            <label class="option-card" onclick="selectSingle('pyme_5', 'Few inquiries / low demand', this)"><span class="option-dot"></span><span class="option-label">Few inquiries / low demand</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_5', 'People can\'t find me online', this)"><span class="option-dot"></span><span class="option-label">People can't find me online / on Google</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_5', 'I close few quotes', this)"><span class="option-dot"></span><span class="option-label">Inquiries come in but I close few</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_5', 'Reputation / reviews', this)"><span class="option-dot"></span><span class="option-label">Reputation / few reviews</span></label>
+            <label class="option-card" onclick="selectSingle('pyme_5', 'Operating capacity', this)"><span class="option-dot"></span><span class="option-label">Operating capacity (I can't keep up)</span></label>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <div class="spinner" id="spinner"></div>
+        <span id="btnText">Generate my GTM Framework →</span>
+      </button>
+      <p class="required-note" style="text-align:center;margin-top:10px">You'll get the PDF by email in 5-10 minutes.</p>
+
+    </form>
+  </div>
+</div>
+
+<script>
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzT2tU2ZC8J7723IUhgTYthWpu66_dQvJky7V36wuTOHPzkfzIDs4y8eBSZ6AeD9FOOuA/exec';
+
+  // Leer parámetros de la URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const sessionId = urlParams.get('session_id') || '';
+  const vertical = urlParams.get('vertical') || '';
+  const modelo = urlParams.get('modelo') || '';
+  const nombre = urlParams.get('nombre') || '';
+  const email = urlParams.get('email') || '';
+
+  // Personalizar bienvenida
+  if (nombre) {
+    document.querySelector('.hero h1').textContent = `Hi ${nombre.split(' ')[0]}, tell us more about your company`;
+  }
+
+  // Mostrar sección correcta según vertical
+  function showVerticalSection() {
+    document.getElementById('saasSection').classList.remove('visible');
+    document.getElementById('consSection').classList.remove('visible');
+    document.getElementById('ecoSection').classList.remove('visible');
+    document.getElementById('pymeSection').classList.remove('visible');
+    if (vertical.includes('SaaS')) document.getElementById('saasSection').classList.add('visible');
+    else if (vertical.includes('Consultoría')) document.getElementById('consSection').classList.add('visible');
+    else if (vertical.includes('Ecommerce')) document.getElementById('ecoSection').classList.add('visible');
+    else if (vertical.includes('PYME') || vertical.includes('Negocio local')) document.getElementById('pymeSection').classList.add('visible');
+  }
+  showVerticalSection();
+
+  // Estado de respuestas
+  const answers = {};
+  const multiAnswers = {};
+
+  function selectSingle(field, value, element) {
+    answers[field] = value;
+    const groupId = field.replace('_', '') + 'Group';
+    const group = document.getElementById(groupId);
+    if (group) group.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+    element.classList.add('selected');
+  }
+
+  function toggleMulti(field, value, element, maxSelect) {
+    if (!multiAnswers[field]) multiAnswers[field] = [];
+    const idx = multiAnswers[field].indexOf(value);
+    if (idx === -1) {
+      if (multiAnswers[field].length >= maxSelect) return;
+      multiAnswers[field].push(value);
+      element.classList.add('selected');
+    } else {
+      multiAnswers[field].splice(idx, 1);
+      element.classList.remove('selected');
+    }
+  }
+
+  function toggleUdnLista(mostrar) {
+    document.getElementById('udnListaWrap').style.display = mostrar ? 'block' : 'none';
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('errorMsg');
+    el.textContent = msg;
+    el.style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function hideError() {
+    document.getElementById('errorMsg').style.display = 'none';
+  }
+
+  async function submitForm(e) {
+    e.preventDefault();
+    hideError();
+
+    // Validar core
+    if (!answers.core_1) return showError('Please answer question 1.');
+    const core2 = document.getElementById('core_2').value.trim();
+    if (!core2) return showError('Please answer question 2.');
+    if (!multiAnswers.core_3 || multiAnswers.core_3.length === 0) return showError('Please answer question 3.');
+    if (!multiAnswers.core_4 || multiAnswers.core_4.length === 0) return showError('Please answer question 4.');
+    if (!multiAnswers.core_5 || multiAnswers.core_5.length === 0) return showError('Please answer question 5.');
+
+    // Construir respuestas
+    const respuestas = {
+      core_1: answers.core_1 || '',
+      core_2: core2,
+      core_3: (multiAnswers.core_3 || []).join(', '),
+      core_4: (multiAnswers.core_4 || []).join(', '),
+      core_5: (multiAnswers.core_5 || []).join(', '),
+    };
+
+    // Agregar respuestas del vertical
+    if (vertical.includes('SaaS')) {
+      respuestas.saas_udn = answers.saas_udn || '';
+      if (answers.saas_udn === 'multi') {
+        respuestas.saas_udn_lista = document.getElementById('saas_udn_lista').value.trim();
+      }
+      respuestas.saas_1 = answers.saas_1 || '';
+      respuestas.saas_2 = answers.saas_2 || '';
+      respuestas.saas_3 = answers.saas_3 || '';
+      respuestas.saas_4 = answers.saas_4 || '';
+      respuestas.saas_5 = answers.saas_5 || '';
+    } else if (vertical.includes('Consultoría')) {
+      respuestas.cons_1 = answers.cons_1 || '';
+      respuestas.cons_2 = answers.cons_2 || '';
+      respuestas.cons_3 = answers.cons_3 || '';
+      respuestas.cons_4 = answers.cons_4 || '';
+      respuestas.cons_5 = answers.cons_5 || '';
+    } else if (vertical.includes('Ecommerce')) {
+      respuestas.eco_1 = answers.eco_1 || '';
+      respuestas.eco_2 = answers.eco_2 || '';
+      respuestas.eco_3 = answers.eco_3 || '';
+      respuestas.eco_4 = answers.eco_4 || '';
+      respuestas.eco_5 = answers.eco_5 || '';
+    } else if (vertical.includes('PYME') || vertical.includes('Negocio local')) {
+      respuestas.pyme_1 = answers.pyme_1 || '';
+      respuestas.pyme_2 = answers.pyme_2 || '';
+      respuestas.pyme_3 = answers.pyme_3 || '';
+      respuestas.pyme_4 = answers.pyme_4 || '';
+      respuestas.pyme_5 = answers.pyme_5 || '';
+    }
+
+    const data = { type: 'cuestionario', lang: 'en', sessionId, vertical, modelo, nombre, email, respuestas };
+
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('spinner').style.display = 'block';
+    document.getElementById('btnText').textContent = 'Sending...';
+
+    try {
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(data)
+      });
+    } catch (err) {}
+
+    setTimeout(() => {
+      window.location.href = 'pago.html?sid=' + encodeURIComponent(sessionId) + '&nombre=' + encodeURIComponent(nombre) + '&email=' + encodeURIComponent(email);
+    }, 800);
+  }
+</script>
+
+</body>
+</html>

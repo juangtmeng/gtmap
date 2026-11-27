@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Growth Map · audit for B2B SaaS</title>
+<meta name="description" content="You know where you want to go, but not where you're starting from. We give you your starting point: growth status (ACV/CAC), clarity of your value proposition and where your funnel breaks. For B2B SaaS (also e-commerce and small business). Report by email, $49." />
+<meta property="og:title" content="Growth Audit + GTM Framework" />
+<meta property="og:description" content="Your complete commercial system: audit + ICPs + buyer personas + journey + 90/180/365 plan, built on your real data." />
+<meta property="og:type" content="website" />
+<link rel="alternate" hreflang="es" href="https://juangtmeng.github.io/gtmap/" />
+<link rel="alternate" hreflang="en" href="https://juangtmeng.github.io/gtmap/en/" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#F4EFE6;
+  --bg-2:#ECE4D5;
+  --paper:#FBF8F2;
+  --ink:#1B1815;
+  --ink-soft:#5C544A;
+  --ink-faint:#8A8175;
+  --pine:#1F4D3F;
+  --pine-2:#2C6B56;
+  --moss:#6B8F71;
+  --amber:#B86B22;
+  --red:#A93726;
+  --gold:#9C7A1E;
+  --line:rgba(27,24,21,.13);
+  --line-strong:rgba(27,24,21,.22);
+  --shadow:0 22px 50px -28px rgba(31,40,33,.45);
+  --display:"Fraunces",Georgia,serif;
+  --sans:"Hanken Grotesk",-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  position:relative;
+}
+/* paper grain */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+a{color:inherit}
+img{max-width:100%}
+
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.06;letter-spacing:-.01em}
+.serif-it{font-style:italic;font-weight:400}
+
+.eyebrow{
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--pine);display:inline-flex;align-items:center;gap:9px;
+}
+.eyebrow::before{display:none}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:none;
+  font-family:var(--sans);font-weight:600;font-size:16.5px;letter-spacing:.01em;
+  padding:16px 26px;border-radius:2px;text-decoration:none;transition:.25s ease;
+}
+.btn-primary{background:var(--pine);color:#F4EFE6}
+.btn-primary:hover{background:var(--ink);transform:translateY(-2px)}
+.btn-primary .arr{transition:transform .25s ease}
+.btn-primary:hover .arr{transform:translateX(4px)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+.btn-ghost:hover{border-color:var(--ink);background:rgba(27,24,21,.04)}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:30;backdrop-filter:blur(8px);
+  background:rgba(244,239,230,.82);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:21px;letter-spacing:-.01em;text-decoration:none}
+.brand .logo-mark{display:inline-flex;flex:none}
+.brand .logo-word{color:var(--ink)}
+.logo-accent{color:#1E9E5A}
+.brand small{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-faint);text-transform:uppercase;font-weight:400}
+.nav-cta{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-decoration:none;color:var(--pine);font-weight:500;border-bottom:1px solid transparent;transition:.2s}
+.nav-cta:hover{border-color:var(--pine)}
+
+/* ---------- Hero ---------- */
+.hero{padding-top:74px;padding-bottom:60px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:54px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:22px 0 0}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--pine)}
+.hero .sub{font-size:clamp(16px,1.7vw,18px);color:var(--ink-soft);margin-top:24px;max-width:50ch}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:30px;font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em}
+.meta-row span{display:inline-flex;align-items:center;gap:7px}
+.meta-row b{color:var(--pine)}
+.hero-actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+/* dossier card */
+.dossier{
+  background:var(--paper);border:1px solid var(--line-strong);box-shadow:var(--shadow);
+  border-radius:3px;transform:rotate(1.6deg);position:relative;overflow:hidden;
+}
+.dossier::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--pine)}
+.dossier .d-head{padding:18px 22px 14px;border-bottom:1px dashed var(--line-strong)}
+.dossier .d-klabel{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+.dossier .d-title{font-family:var(--display);font-size:22px;margin-top:4px}
+.dossier .d-body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:13px}
+.metricline{display:flex;align-items:baseline;justify-content:space-between;gap:14px;font-family:var(--mono);font-size:13px}
+.metricline .lbl{color:var(--ink-soft)}
+.metricline .val{font-weight:500}
+.metricline .val.bad{color:var(--red)}
+.metricline .val.good{color:var(--pine-2)}
+.dossier .tagstack{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+
+.tag{font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 9px;border-radius:2px;display:inline-block;border:1px solid currentColor}
+.tag.crit{color:var(--red);background:rgba(169,55,38,.07)}
+.tag.alto{color:var(--amber);background:rgba(184,107,34,.08)}
+.tag.medio{color:var(--gold);background:rgba(156,122,30,.08)}
+.tag.win{color:var(--pine-2);background:rgba(44,107,86,.08)}
+
+/* ---------- Section scaffolding ---------- */
+section{padding:84px 0;position:relative}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:46px;flex-wrap:wrap}
+.sec-num{font-family:var(--mono);font-size:13px;color:var(--ink-faint);letter-spacing:.1em}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);max-width:22ch}
+.sec-head .lead{color:var(--ink-soft);max-width:40ch;font-size:16px}
+
+/* ---------- 01 · CÓMO FUNCIONA (Método) ---------- */
+.howit-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:44px}
+.hpillar{background:var(--bg);padding:30px 26px 28px;display:flex;flex-direction:column;gap:13px;transition:background .3s}
+.hpillar:hover{background:var(--paper)}
+.hpico{font-size:24px;line-height:1}
+.hpillar h3{font-size:21px;line-height:1.18}
+.hpillar p{font-size:15px;color:var(--ink-soft)}
+
+/* Diagrama del método */
+.howit{
+  background:var(--paper);
+  border:1px solid var(--line-strong);
+  border-radius:3px;
+  padding:clamp(20px,3vw,34px) clamp(18px,2.5vw,30px);
+  box-shadow:var(--shadow);
+}
+.howit-banner{
+  background:var(--pine);
+  color:#F4EFE6;
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-align:center;
+  padding:11px 16px;
+  border-radius:2px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin-bottom:30px;
+}
+.howit-banner-ico{font-size:13px;opacity:.85}
+.howit-flow{
+  display:flex;
+  align-items:stretch;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.howit-stage{
+  flex:1 1 130px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:2px;
+  padding:15px 13px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+  position:relative;
+}
+.howit-stage-dark{
+  background:var(--pine);
+  border-color:var(--pine);
+  color:var(--paper);
+}
+.howit-stage-dark .howit-num{color:#C7D8C9}
+.howit-stage-dark p{color:#A9BBA8}
+.howit-num{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.14em;
+  color:var(--ink-faint);
+  font-weight:500;
+}
+.howit-stage h4{
+  font-family:var(--display);
+  font-size:17px;
+  font-weight:500;
+  line-height:1.15;
+  letter-spacing:-.01em;
+}
+.howit-stage-dark h4{color:var(--paper)}
+.howit-stage p{
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--ink-faint);
+  line-height:1.4;
+  letter-spacing:.02em;
+}
+.howit-arr{
+  font-family:var(--mono);
+  font-size:18px;
+  color:var(--pine);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 14px;
+}
+.howit-arr-amber{color:var(--amber);font-size:22px}
+.howit-out{
+  flex:1 1 110px;
+  background:transparent;
+  border:2px dashed var(--amber);
+  border-radius:2px;
+  padding:14px 13px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  align-items:flex-start;
+  justify-content:center;
+}
+.howit-out-label{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--amber);
+}
+.howit-out strong{
+  font-family:var(--display);
+  font-size:18px;
+  font-weight:500;
+  color:var(--ink);
+  line-height:1.1;
+}
+.howit-loop{
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.03em;
+  color:var(--moss);
+  text-align:center;
+  margin-top:24px;
+  padding-top:18px;
+  border-top:1px dashed var(--line-strong);
+}
+
+/* ---------- Detect cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--bg);padding:30px 26px 32px;display:flex;flex-direction:column;gap:13px;transition:background .3s}
+.card:hover{background:var(--paper)}
+.card h3{font-size:21px;line-height:1.18}
+.card p{font-size:15px;color:var(--ink-soft)}
+
+/* ---------- Deliverable ---------- */
+.deliver{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.dlist{list-style:none;border-top:1px solid var(--line)}
+.dlist li{display:flex;gap:16px;padding:15px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+.dlist .n{font-family:var(--mono);font-size:12px;color:var(--pine);min-width:26px}
+.dlist .t{font-size:16.5px;font-weight:500}
+.dlist .t small{display:block;font-weight:400;font-size:13.5px;color:var(--ink-soft);font-family:var(--sans);margin-top:1px}
+
+/* sample preview */
+.preview{position:relative;perspective:1400px}
+.pdoc{background:var(--paper);border:1px solid var(--line-strong);box-shadow:var(--shadow);border-radius:3px;padding:26px 24px;position:relative}
+.pdoc.p2{position:absolute;inset:18px -14px auto 26px;transform:rotate(-2.4deg);z-index:-1;opacity:.6;height:180px}
+.pdoc .ribbon{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#F4EFE6;background:var(--pine);padding:4px 9px;display:inline-block;border-radius:2px}
+.pdoc h4{font-family:var(--display);font-size:23px;margin:14px 0 3px;line-height:1.12}
+.pdoc .psub{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.04em}
+.pdoc .plines{margin-top:18px;display:flex;flex-direction:column;gap:9px}
+.pline{height:8px;border-radius:2px;background:var(--bg-2)}
+.pline.w1{width:92%}.pline.w2{width:74%}.pline.w3{width:84%}
+.pchips{display:flex;gap:7px;margin-top:16px;flex-wrap:wrap}
+.preview .pcta{margin-top:22px}
+
+/* Price anchor box */
+.price-anchor{
+  margin-top:26px;
+  padding:18px 22px;
+  background:var(--bg-2);
+  border:1px solid var(--line-strong);
+  border-left:4px solid var(--amber);
+  border-radius:2px;
+}
+.price-anchor .pa-tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:500}
+.price-anchor .pa-main{font-family:var(--display);font-size:20px;margin-top:4px;line-height:1.3;color:var(--ink)}
+.price-anchor .pa-main b{color:var(--pine);font-weight:600}
+.price-anchor .pa-sub{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-top:6px;letter-spacing:.02em}
+
+/* ---------- Cases ---------- */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.case{background:var(--paper);border:1px solid var(--line-strong);border-radius:3px;padding:32px 30px;position:relative;overflow:hidden}
+.case .crubro{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--pine);font-weight:500}
+.case .cbig{font-family:var(--display);font-size:clamp(30px,4vw,42px);line-height:1;margin:14px 0 4px;letter-spacing:-.02em}
+.case .cbig small{font-family:var(--mono);font-size:13px;letter-spacing:0;color:var(--ink-soft);display:block;margin-top:8px;font-weight:400}
+.case p{font-size:15px;color:var(--ink-soft);margin-top:16px}
+.case .cwin{margin-top:16px;display:flex;gap:9px;align-items:flex-start;font-size:14.5px}
+.case .cwin .tag{flex:none}
+
+/* ---------- Form ---------- */
+.formsec{background:var(--pine);color:#EFE9DD;border-radius:4px;padding:clamp(34px,5vw,64px);position:relative;overflow:hidden}
+.formsec::before{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.04)}
+.form-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;position:relative;z-index:2}
+.formsec .eyebrow{color:#C7D8C9}
+.formsec .eyebrow::before{background:#C7D8C9}
+.formsec h2{color:#FBF8F2;font-size:clamp(30px,4vw,44px);margin-top:18px}
+.formsec .fintro{color:#C7D2C0;margin-top:18px;font-size:16px}
+.formsec .reassure{margin-top:22px;font-family:var(--mono);font-size:12px;color:#A9BBA8;letter-spacing:.03em;line-height:1.9}
+.formsec .reassure b{color:#EFE9DD;font-weight:500}
+
+form{display:flex;flex-direction:column;gap:16px}
+.field label{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#B8C8B6;margin-bottom:7px}
+.field input,.field select{
+  width:100%;padding:14px 15px;border-radius:2px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06);color:#FBF8F2;font-family:var(--sans);font-size:16px;transition:.2s;
+}
+.field input::placeholder{color:#8FA38D}
+.field input:focus,.field select:focus{outline:none;border-color:#C7D8C9;background:rgba(255,255,255,.1)}
+.field select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23C7D8C9' stroke-width='1.6'%3E%3Cpath d='M3 5l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
+.field select option{background:#1F4D3F;color:#FBF8F2}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-btn{margin-top:6px;background:#F4EFE6;color:var(--pine);width:100%;justify-content:center}
+.form-btn:hover{background:#fff;transform:translateY(-2px)}
+.form-note{font-size:12px;color:#9CB09A;text-align:center;margin-top:2px}
+.thanks{display:none;text-align:center;padding:20px 0}
+.thanks.show{display:block;animation:fade .5s ease}
+.thanks .tk-mark{width:54px;height:54px;border-radius:50%;border:1.5px solid #C7D8C9;display:grid;place-items:center;margin:0 auto 18px;font-size:24px;color:#C7D8C9}
+.thanks h3{color:#FBF8F2;font-size:26px}
+.thanks p{color:#C7D2C0;margin-top:10px;font-size:15px}
+.err-msg{display:none;font-size:13px;color:#F2C0B6;font-family:var(--mono)}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;padding:20px 4px;display:flex;justify-content:space-between;align-items:center;gap:20px;
+  font-family:var(--display);font-size:clamp(18px,2.2vw,22px);font-weight:500;transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--pine)}
+summary .ic{font-family:var(--mono);font-size:22px;color:var(--pine);transition:transform .3s;flex:none}
+details[open] summary .ic{transform:rotate(45deg)}
+details p{padding:0 4px 22px;color:var(--ink-soft);font-size:16px;max-width:64ch}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);padding:54px 0 60px;background:var(--bg-2)}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.foot .fbrand{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:700;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px}
+.foot .fwho{color:var(--ink-soft);font-size:14.5px;margin-top:10px;max-width:42ch}
+.foot .fcontact{font-family:var(--mono);font-size:13px;color:var(--ink-soft);text-align:right;line-height:2}
+.foot .fcontact a{color:var(--pine);text-decoration:none}
+.foot-note{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:34px;letter-spacing:.03em}
+
+/* ---------- reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero h1,.hero .sub,.hero .meta-row,.hero-actions,.hero .eyebrow{animation:rise .8s ease backwards}
+.hero .eyebrow{animation-delay:.05s}.hero h1{animation-delay:.14s}.hero .sub{animation-delay:.26s}
+.hero .meta-row{animation-delay:.36s}.hero-actions{animation-delay:.44s}
+.hero .dossier{animation:rise 1s ease .5s backwards}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .dossier{transform:rotate(0);max-width:420px}
+  .cards{grid-template-columns:1fr 1fr}
+  .howit-pillars{grid-template-columns:1fr}
+  .deliver{grid-template-columns:1fr;gap:40px}
+  .cases{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr;gap:34px}
+  .howit-flow{flex-direction:column}
+  .howit-arr{transform:rotate(90deg);font-size:22px;flex:0 0 14px;padding:2px 0}
+  .howit-arr-amber{font-size:26px}
+  .howit-out{align-items:center;text-align:center}
+}
+@media(max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:60px 0}
+  .cards{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .hero{padding-top:50px;padding-bottom:40px}
+  .foot{flex-direction:column}.foot .fcontact{text-align:left}
+  .nav-cta{display:none}
+  .brand{font-size:19px}
+  .meta-row{flex-direction:column;gap:9px}
+  .meta-row span{display:block}
+  .howit-banner{font-size:10.5px;letter-spacing:.08em;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="GTMAP">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <path d="M9 24 V17 H23 V14" stroke="#1B1815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9" cy="24" r="3.6" fill="#1F4D3F"/>
+          <circle cx="23" cy="9" r="5.2" fill="#1F4D3F"/>
+          <circle cx="23" cy="9" r="2.4" fill="#FBF8F2"/>
+          <rect x="22.1" y="7.1" width="1.8" height="3.8" rx="0.9" fill="#1B1815"/>
+        </svg>
+      </span>
+      <span class="logo-word">GT<span class="logo-accent">M</span>AP</span>
+    </a>
+    <span style="display:flex;align-items:center;gap:20px">
+      <a href="../" hreflang="es" lang="es" aria-label="Versión en español" style="font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-decoration:none;color:var(--ink-soft);border:1px solid var(--line-strong);border-radius:2px;padding:4px 8px">ES</a>
+      <a href="#form" class="nav-cta">Find your starting point →</a>
+    </span>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<a id="top"></a>
+<div class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Your Growth Map · for B2B SaaS</span>
+      <h1>You know where you want to go. <em>Do you know where you're starting from, and which way to go?</em></h1>
+      <p class="sub">You have data, channels and a team… and the feeling that your growth system is unpredictable. A Growth Marketing Audit shows you where you're starting from, and a GTM Framework is the map for working out the route.</p>
+      <div class="meta-row">
+        <span>⚡ <b>Instant pre-diagnosis</b>, free</span>
+        <span>🔗 5 chained prompts across different AI models</span>
+        <span>📄 GTM Framework in your inbox in <b>10 min</b> · $49</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#form" class="btn btn-primary">Find my starting point <span class="arr">→</span></a>
+        <a href="#metodo" class="btn btn-ghost">How the map is built</a>
+      </div>
+    </div>
+
+    <!-- dossier preview -->
+    <div class="dossier" aria-hidden="true">
+      <div class="d-head">
+        <div class="d-klabel">Growth Map · sample</div>
+        <div class="d-title">Your starting point</div>
+      </div>
+      <div class="d-body">
+        <div class="metricline"><span class="lbl">Problem–solution clarity</span><span class="val bad">Blurry</span></div>
+        <div class="metricline"><span class="lbl">Conversion direction</span><span class="val bad">Competing CTAs</span></div>
+        <div class="metricline"><span class="lbl">Where the funnel breaks</span><span class="val">Conversion</span></div>
+        <div class="metricline"><span class="lbl">Growth Status (ACV/CAC)</span><span class="val good">🔒 Action Plan</span></div>
+        <div class="tagstack">
+          <span class="tag crit">Critical · Positioning</span>
+          <span class="tag alto">High · Conversion</span>
+          <span class="tag medio">Medium · GEO</span>
+          <span class="tag win">Lever · Retention</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 01 · HOW IT WORKS ============ -->
+<section id="metodo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-num">01 · Method</span>
+        <h2>The audit isn't the deliverable. It's where you <em class="serif-it">start building the map</em>.</h2>
+      </div>
+      <p class="lead">First we locate your starting point. Only then does it make sense to define <a class="gl" href="#g-icp">ICPs</a>, <a class="gl" href="#g-journey">journeys</a> and <a class="gl" href="#g-funnel">funnels</a>. Without it, those are decisions made without context. Built for B2B SaaS; if you run e-commerce or a small business, the framework adapts to your metrics (<a class="gl" href="#g-ltv">LTV</a>/<a class="gl" href="#g-cac">CAC</a>, cost per inquiry).</p>
+    </div>
+
+    <!-- 3 pillars -->
+    <div class="howit-pillars reveal">
+      <div class="hpillar">
+        <div class="hpico">🔬</div>
+        <h3>Agents that research</h3>
+        <p>Research agents keep each vertical's benchmarks current. They are the basis of the monthly re-mapping: your first map ($49) is the entry point; after that the system redraws it against everything gathered about your business.</p>
+      </div>
+      <div class="hpillar">
+        <div class="hpico">🔗</div>
+        <h3>Chained analysis</h3>
+        <p>Each of your answers is cross-checked against those benchmarks and refines the next prompt. No two audits are the same: yours is built step by step.</p>
+      </div>
+      <div class="hpillar">
+        <div class="hpico">🛡</div>
+        <h3>Automatic validation</h3>
+        <p>Every report goes through a check that catches unsupported numbers and unverifiable facts. Every figure carries its explicit assumption.</p>
+      </div>
+    </div>
+
+    <!-- Pipeline diagram -->
+    <div class="howit reveal" aria-label="How the Growth Map is built, step by step">
+      <div class="howit-banner">
+        <span class="howit-banner-ico">◐</span>
+        The map is built in order · no stage is skipped
+        <span class="howit-banner-ico">◑</span>
+      </div>
+
+      <div class="howit-flow">
+        <div class="howit-stage">
+          <span class="howit-num">01 · Start</span>
+          <h4>Audit</h4>
+          <p>ACV/CAC · funnel · clarity</p>
+        </div>
+        <div class="howit-arr" aria-hidden="true">→</div>
+
+        <div class="howit-stage">
+          <span class="howit-num">02 · Who</span>
+          <h4>ICPs + Personas</h4>
+          <p>who you sell to best</p>
+        </div>
+        <div class="howit-arr" aria-hidden="true">→</div>
+
+        <div class="howit-stage">
+          <span class="howit-num">03 · Route</span>
+          <h4>Customer journeys</h4>
+          <p>from discovery to repeat purchase</p>
+        </div>
+        <div class="howit-arr" aria-hidden="true">→</div>
+
+        <div class="howit-stage">
+          <span class="howit-num">04 · System</span>
+          <h4>Funnels + workflows</h4>
+          <p>conversion and retention</p>
+        </div>
+        <div class="howit-arr" aria-hidden="true">→</div>
+
+        <div class="howit-stage howit-stage-dark">
+          <span class="howit-num">05 · Scale</span>
+          <h4>Channels</h4>
+          <p>combine and scale</p>
+        </div>
+        <div class="howit-arr howit-arr-amber" aria-hidden="true">→</div>
+
+        <div class="howit-out">
+          <span class="howit-out-label">Result</span>
+          <strong>Your Growth Map</strong>
+        </div>
+      </div>
+
+      <div class="howit-loop">↺ &nbsp;Without the starting point (step 01), everything else is guesswork</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · WHAT WE LOOK AT ============ -->
+<section id="detectamos" style="background:var(--bg-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-num">02 · Diagnosis</span>
+        <h2>What we look at to place you on the map</h2>
+      </div>
+      <p class="lead">It's rarely a lack of tools, channels or ideas. It's almost always a lack of structural clarity. This is what we check first.</p>
+    </div>
+
+    <div class="cards reveal">
+      <style>
+        .acv-scale{display:flex;gap:4px;margin:10px 0 2px;flex-wrap:wrap}
+        .acv-step{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;padding:4px 8px;border-radius:2px;border:1px solid var(--line-strong);color:var(--ink-soft);background:var(--paper)}
+        .acv-step.bad{color:var(--red);border-color:var(--red);background:rgba(169,55,38,.06)}
+        .acv-step.good{color:var(--pine-2);border-color:var(--pine-2);background:rgba(44,107,86,.06)}
+      </style>
+      <div class="card">
+        <span class="tag crit">Growth status</span>
+        <h3>Are you growing, or just executing?</h3>
+        <p>Before channels, we look at the health of your growth. <a class="gl" href="#g-acvcac">ACV/CAC</a> sums it up:</p>
+        <div class="acv-scale">
+          <span class="acv-step bad">&lt;1 losing money</span>
+          <span class="acv-step">=1 stalled</span>
+          <span class="acv-step">&gt;1 growing</span>
+          <span class="acv-step good">&gt;3 sustainable</span>
+        </div>
+        <p style="font-size:13px;color:var(--ink-faint);margin-top:8px">Your Growth Status calculation (ACV/CAC + scenarios) is built in your <b>Action Plan</b>.</p>
+      </div>
+      <div class="card">
+        <span class="tag crit">Clarity</span>
+        <h3>Problem–solution clarity</h3>
+        <p>What you do and who it's for isn't enough. The question is <b>why it matters</b>. If that isn't clear in the first 3 seconds, everything else loses force.</p>
+      </div>
+      <div class="card">
+        <span class="tag alto">Conversion</span>
+        <h3>Direction of the conversion system</h3>
+        <p>One clear path, or trial, demo, contact and "learn more" competing with each other? If they all coexist without logic, that isn't strategy: it's <a class="gl" href="#g-funnel">friction</a>.</p>
+      </div>
+      <div class="card">
+        <span class="tag alto">Value</span>
+        <h3>Value proposition tied to an outcome</h3>
+        <p>"AI platform for…" isn't value unless it's tied to what changes in the customer's business, on the balance sheet and in the context of your <a class="gl" href="#g-icp">ICPs</a>.</p>
+      </div>
+      <div class="card">
+        <span class="tag medio">Funnel</span>
+        <h3>Where the problem sits in the <a class="gl" href="#g-funnel">funnel</a></h3>
+        <p>Is demand not coming in, coming in and not converting, or converting and not sticking? If you can't isolate where it breaks, everything else is guesswork.</p>
+      </div>
+      <div class="card" style="background:var(--pine);color:#F4EFE6">
+        <span class="tag win" style="border-color:#C7D8C9;color:#C7D8C9;background:rgba(255,255,255,.06)">The real risk</span>
+        <h3 style="color:#FBF8F2">Growing without knowing why</h3>
+        <p style="color:#C7D2C0">The most dangerous thing isn't failing to grow. It's growing without understanding why. The map tells you why.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · WHAT YOU GET ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-num">03 · Deliverable</span>
+        <h2>What you get with the full report</h2>
+      </div>
+      <p class="lead">Each section is the output of a specific analysis of your business. It isn't a filled-in template: the system builds your plan from what you answered.</p>
+    </div>
+
+    <div class="deliver">
+      <ul class="dlist reveal">
+        <li><span class="n">01</span><span class="t">Full audit<small>12 sections: website, social, product, brand, stack, funnel, competition, GEO</small></span></li>
+        <li><span class="n">02</span><span class="t"><a class="gl" href="#g-icp">ICPs</a> · Ideal customer profiles<small>Who buys from you best, and who you should go after</small></span></li>
+        <li><span class="n">03</span><span class="t"><a class="gl" href="#g-bp">Buyer personas</a><small>Real decision-makers, with their objections and where to find them</small></span></li>
+        <li><span class="n">04</span><span class="t"><a class="gl" href="#g-journey">Customer journey</a><small>From first discovery to repeat purchase, touchpoint by touchpoint</small></span></li>
+        <li><span class="n">05</span><span class="t"><a class="gl" href="#g-funnel">Funnel</a> + <a class="gl" href="#g-kpi">KPIs</a><small>Where it leaks, with benchmarks for your industry</small></span></li>
+        <li><span class="n">06</span><span class="t">Content strategy and stack<small>Editorial lines + the tools you're missing</small></span></li>
+        <li><span class="n">07</span><span class="t">90 / 180 / 365 action plan<small>Initiatives prioritized by impact, with metrics</small></span></li>
+        <li><span class="n">08</span><span class="t">Review call, 30 min<small>We go through the plan together and answer your questions</small></span></li>
+      </ul>
+
+      <div class="preview reveal">
+        <div class="pdoc p2"></div>
+        <div class="pdoc">
+          <span class="ribbon">Real audit · example</span>
+          <h4>Growth Marketing Audit</h4>
+          <div class="psub">Chained-prompt system · with automatic validation</div>
+          <div class="plines">
+            <div class="pline w1"></div><div class="pline w3"></div><div class="pline w2"></div>
+          </div>
+          <div class="pchips">
+            <span class="tag crit">Critical</span><span class="tag alto">High</span>
+            <span class="tag medio">Medium</span><span class="tag win">Strength</span>
+          </div>
+          <!-- TODO: replace href with the real link to the sample PDF -->
+          <a href="#" class="btn btn-ghost pcta" target="_blank" rel="noopener">See a real audit (PDF) →</a>
+        </div>
+
+        <!-- Price anchor -->
+        <div class="price-anchor">
+          <div class="pa-tag">Your entry point</div>
+          <div class="pa-main"><b>$49</b> · one-time payment · your first Growth Map</div>
+          <div class="pa-sub">The first complete mapping. Afterwards you can add the Action Plan (with your Growth Status / ACV-CAC) and the monthly re-mapping.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 · CASES ============ -->
+<section style="background:var(--bg-2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-num">04 · In practice</span>
+        <h2>Two real diagnoses</h2>
+      </div>
+      <p class="lead">What the system found in companies like yours.</p>
+    </div>
+
+    <div class="cases">
+      <div class="case reveal">
+        <div class="crubro">B2B SaaS · management platform</div>
+        <div class="cbig">Trial, demo and "book a call" competing<small>3 CTAs with no logic on the same page: friction, not strategy</small></div>
+        <p>Good product and decent traffic, but the <a class="gl" href="#g-conversion">conversion system</a> was pulling in three directions. We set a single path per <a class="gl" href="#g-icp">ICP</a> and found the problem wasn't acquisition: it was early <a class="gl" href="#g-churn">retention</a> (drop-off during onboarding).</p>
+        <div class="cwin"><span class="tag win">Starting point</span><span>The funnel wasn't breaking where they thought. The map showed it in one view.</span></div>
+      </div>
+
+      <div class="case reveal">
+        <div class="crubro">Functional nutrition brand · B2B + e-commerce</div>
+        <div class="cbig">128&nbsp;active · 300&nbsp;dormant<small>Wholesale accounts with no analysis behind them</small></div>
+        <p>We defined the wholesale <a class="gl" href="#g-icp">ICP</a>, the <a class="gl" href="#g-leadscoring">scoring</a> to prioritize accounts, and an onboarding process that didn't exist ("I have no record"), to activate the clearest scale lever in the business: the B2B channel.</p>
+        <div class="cwin"><span class="tag win">Goal</span><span>Double revenue with a repeatable system, not on intuition.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORM ============ -->
+<section id="form">
+  <div class="wrap">
+    <div class="formsec">
+      <div class="form-grid">
+        <div>
+          <span class="eyebrow">Start now</span>
+          <h2>Get your pre-diagnosis</h2>
+          <p class="fintro">These details kick off the first prompts. Your pre-diagnosis appears instantly, free of charge.</p>
+          <div class="reassure">
+            ✓ <b>Your data is confidential</b><br>
+            ✓ <b>Every figure carries its explicit assumption</b><br>
+            ✓ No obligation to buy
+          </div>
+        </div>
+
+        <div>
+          <form id="auditForm" novalidate>
+            <div class="field">
+              <label for="sitio_web">Your website URL</label>
+              <input type="url" id="sitio_web" name="sitio_web" placeholder="https://yoursite.com" required />
+            </div>
+            <div class="f-row">
+              <div class="field">
+                <label for="tipo_empresa">Company type</label>
+                <select id="tipo_empresa" name="tipo_empresa" required>
+                  <option value="" disabled selected>Choose an option</option>
+                  <option value="SaaS / Software">SaaS / Software</option>
+                  <option value="Ecommerce / Marca de producto">E-commerce / Product brand</option>
+                  <option value="PYME / Negocio local">Small business / Local business</option>
+                  <option value="Consultoría / Servicios profesionales">Consulting / Professional services</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="modelo_comercial">Business model</label>
+                <select id="modelo_comercial" name="modelo_comercial" required>
+                  <option value="" disabled selected>Choose an option</option>
+                  <option value="B2B · le vendemos a empresas">B2B · we sell to businesses</option>
+                  <option value="B2C · le vendemos a personas">B2C · we sell to consumers</option>
+                  <option value="Mixto · ambos canales">Mixed · both</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" id="zonaField" style="display:none">
+              <label for="zona">City or area where you operate</label>
+              <input type="text" id="zona" name="zona" placeholder="e.g., Austin, TX" />
+            </div>
+            <div class="f-row">
+              <div class="field">
+                <label for="nombre">Your name</label>
+                <input type="text" id="nombre" name="nombre" placeholder="First and last name" required />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@company.com" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="rol">Your role</label>
+              <input type="text" id="rol" name="rol" placeholder="The more detail on your role, the sharper your Framework" required />
+            </div>
+            <button type="submit" class="btn form-btn">Start my audit →</button>
+            <div class="err-msg" id="errMsg">Check the highlighted fields and try again.</div>
+            <p class="form-note">Submitting triggers the first GTM prompt and starts the analysis of your website based on what you shared. You'll see a first diagnosis at no charge.</p>
+          </form>
+
+          <!-- Inline initial diagnosis -->
+          <style>
+            .ex-loading{text-align:center;padding:12px 0}
+            .ex-spin{width:30px;height:30px;border:3px solid rgba(255,255,255,.25);border-top-color:#C7D8C9;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 16px}
+            .ex-body{text-align:left;max-height:340px;overflow-y:auto;margin-top:4px}
+            .ex-body h2{font-family:var(--display);font-weight:500;font-size:1.05rem;color:#FBF8F2;margin:12px 0 6px}
+            .ex-body p,.ex-body li{font-size:.92rem;color:#C7D2C0;line-height:1.55}
+            .ex-body ul{padding-left:18px;margin:6px 0}
+            .ex-body b{color:#FBF8F2}
+            #exContinue{margin-top:20px;background:#F4EFE6;color:var(--pine)}
+            #exContinue:hover{background:#fff}
+          </style>
+          <div class="thanks" id="thanks">
+            <div class="ex-loading" id="exLoading">
+              <div class="ex-spin"></div>
+              <h3>Reading your site…</h3>
+              <p>Your starting point appears in seconds.</p>
+            </div>
+            <div id="exResult" style="display:none">
+              <h3 style="margin-bottom:4px">Your starting point</h3>
+              <div class="ex-body" id="exBody"></div>
+              <a class="btn form-btn" id="exContinue" href="#">Continue to the questionnaire →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section style="background:var(--bg-2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal" style="justify-content:center;text-align:center;flex-direction:column;align-items:center">
+      <span class="sec-num">05 · Questions</span>
+      <h2 style="max-width:none">What people usually ask</h2>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>What does it cost? Is anything paid? <span class="ic">+</span></summary>
+        <p>Starting and completing the questionnaire is free. The <b>full report</b> (12-section audit, ICPs, buyer personas, customer journey, 90/180/365 plan and review call) is a one-time <b>$49</b> and reaches your inbox within minutes. You only pay if you decide to generate it. Payment is processed by Mercado Pago in Argentine pesos at the equivalent amount.</p>
+      </details>
+      <details>
+        <summary>How long does it take? <span class="ic">+</span></summary>
+        <p>The questionnaire takes about 10 minutes. If you buy the full report, the document arrives by email a few minutes later: the system runs the chained analyses and an automatic validation layer that filters out unsupported data.</p>
+      </details>
+      <details>
+        <summary>Is there anything after the full report? <span class="ic">+</span></summary>
+        <p>Yes. The chain is: the <b>Growth Audit</b> gives you the starting point, which makes it possible to build your <b>GTM Framework</b>, and together they enable the <b>Executive Action Plan</b> ($29). That's where your <b>Growth Status</b> is built, with the <a class="gl" href="#g-acvcac">ACV/CAC</a> calculation and scenarios, plus the 90-day sprint-based schedule, a priced stack, experiments, a vendor map and a glossary. We offer it after the base report because it only makes sense once you've validated the diagnosis.</p>
+      </details>
+      <details>
+        <summary>Why call it a "system" and not just an AI? <span class="ic">+</span></summary>
+        <p>Because it isn't a single prompt sent to a model. It's a chain of analyses where each step uses the findings of the previous one, cross-checked with benchmarks that research agents update week by week for each vertical. That's why two different businesses get structurally different reports, not a template.</p>
+      </details>
+      <details>
+        <summary>What do you do with my data? <span class="ic">+</span></summary>
+        <p>We use it only to generate and deliver your audit. We don't sell it or share it with third parties. If you want it deleted afterwards, we'll delete it.</p>
+      </details>
+      <details>
+        <summary>Does it work for my type of business? <span class="ic">+</span></summary>
+        <p>It works for SaaS, e-commerce, product brands, small businesses and consultancies, whether B2B, B2C or mixed. Because the analysis is chained, the framework adapts: if you sell to businesses it includes account scoring; if you sell to consumers, it goes deeper into repeat purchase and the emotional journey.</p>
+      </details>
+      <details>
+        <summary>How do you make sure the AI doesn't make things up? <span class="ic">+</span></summary>
+        <p>The system works from your real data under hard rules: every number carries its explicit assumption, and if a data point is missing it stays as a field for you to fill in. On top of that, every report goes through an automatic validation layer that catches unsupported figures and unverifiable facts before it reaches you. That's why it isn't a generic report or a copy-pasted template.</p>
+      </details>
+      <details>
+        <summary>What happens after I get the report? <span class="ic">+</span></summary>
+        <p>You have everything you need to execute on your own, section by section. And if you'd like, we schedule a 30-minute call (included in the price) to go through the plan together and set priorities. No sales pressure.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section id="glosario" style="border-top:1px solid var(--line)">
+  <style>
+    .glos-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+    .glos-item{background:var(--bg);padding:18px 22px;transition:background .25s;scroll-margin-top:84px}
+    .glos-item:hover{background:var(--paper)}
+    .glos-item:target{background:var(--paper);box-shadow:inset 4px 0 0 var(--amber)}
+    .glos-term{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--pine);margin-bottom:4px}
+    .glos-def{font-size:14.5px;color:var(--ink-soft);line-height:1.5}
+    @media(max-width:640px){.glos-grid{grid-template-columns:1fr}}
+    /* Hipervínculos a términos del glosario (en todo el sitio) */
+    .gl{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor;opacity:.8;transition:opacity .15s}
+    .gl:hover{opacity:1;border-bottom-style:solid}
+  </style>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="sec-num">06 · Glossary</span>
+        <h2>Terms and acronyms, in plain English</h2>
+      </div>
+      <p class="lead">Everything technical on this site and in your report, explained without the jargon.</p>
+    </div>
+    <div class="glos-grid reveal">
+      <div class="glos-item" id="g-acv"><div class="glos-term">ACV</div><div class="glos-def">Annual Contract Value: what one contract or customer is worth per year. In SaaS, what an account bills in a year.</div></div>
+      <div class="glos-item" id="g-acvcac"><div class="glos-term">ACV / CAC</div><div class="glos-def">The ratio between what a customer is worth and what it cost to win them. &lt;1 you lose money · =1 stalled · &gt;1 growing · &gt;3 sustainable growth. If you don't know your number, you're executing, not managing growth.</div></div>
+      <div class="glos-item" id="g-aov"><div class="glos-term">AOV</div><div class="glos-def">Average Order Value: how much a customer spends per purchase on average (an e-commerce metric).</div></div>
+      <div class="glos-item" id="g-b2b"><div class="glos-term">B2B / B2C</div><div class="glos-def">Whether you sell to businesses (Business to Business) or to consumers (Business to Consumer).</div></div>
+      <div class="glos-item" id="g-benchmark"><div class="glos-term">Benchmark</div><div class="glos-def">A reference value for your industry that you compare your own numbers against.</div></div>
+      <div class="glos-item" id="g-bp"><div class="glos-term">Buyer persona</div><div class="glos-def">A portrait of the buying decision-maker: what they want, what holds them back and where to find them.</div></div>
+      <div class="glos-item" id="g-cac"><div class="glos-term">CAC</div><div class="glos-def">Customer Acquisition Cost: what it costs, on average, to win a new customer.</div></div>
+      <div class="glos-item" id="g-churn"><div class="glos-term">Churn</div><div class="glos-def">The share of customers who stop buying from you or cancel.</div></div>
+      <div class="glos-item" id="g-conversion"><div class="glos-term">Conversion system</div><div class="glos-def">The path someone follows to become a customer. If several CTAs (trial, demo, contact) compete without logic, you have friction, not strategy.</div></div>
+      <div class="glos-item" id="g-crm"><div class="glos-term">CRM</div><div class="glos-def">A system for recording and managing your contacts, leads and customers.</div></div>
+      <div class="glos-item" id="g-journey"><div class="glos-term">Customer journey</div><div class="glos-def">The customer's path from discovering you to buying again.</div></div>
+      <div class="glos-item" id="g-funnel"><div class="glos-term">Funnel</div><div class="glos-def">The stages a person goes through from first visit to purchase. Knowing where it breaks (no demand / no conversion / no retention) is key.</div></div>
+      <div class="glos-item" id="g-ga4"><div class="glos-term">GA4</div><div class="glos-def">Google Analytics 4: the tool for measuring site traffic and behavior.</div></div>
+      <div class="glos-item" id="g-geo"><div class="glos-term">GEO</div><div class="glos-def">Optimization for AI engines (ChatGPT, Gemini, Perplexity): making your brand show up when people search there.</div></div>
+      <div class="glos-item" id="g-gtm"><div class="glos-term">GTM · Go-To-Market</div><div class="glos-def">The strategy for how you take your product to market and win sales.</div></div>
+      <div class="glos-item" id="g-icp"><div class="glos-term">ICP</div><div class="glos-def">Ideal Customer Profile: the kind of customer that buys from you best and is worth targeting.</div></div>
+      <div class="glos-item" id="g-kpi"><div class="glos-term">KPI</div><div class="glos-def">Key Performance Indicator: the metric that tells you whether something is working.</div></div>
+      <div class="glos-item" id="g-lead"><div class="glos-term">Lead</div><div class="glos-def">An interested contact who left their details but hasn't bought yet.</div></div>
+      <div class="glos-item" id="g-leadscoring"><div class="glos-term">Lead scoring</div><div class="glos-def">Scoring each lead by how likely they are to buy, so you can prioritize.</div></div>
+      <div class="glos-item" id="g-ltv"><div class="glos-term">LTV</div><div class="glos-def">Lifetime Value: how much a customer brings in over the whole relationship.</div></div>
+      <div class="glos-item" id="g-mrr"><div class="glos-term">MRR / ARR</div><div class="glos-def">Monthly / annual recurring revenue, typical of subscription models (SaaS).</div></div>
+      <div class="glos-item" id="g-payback"><div class="glos-term">Payback period</div><div class="glos-def">How long it takes to recover what you invested in acquiring a customer.</div></div>
+      <div class="glos-item" id="g-pixel"><div class="glos-term">Pixel</div><div class="glos-def">Code that records who visits your site so you can reach them again with ads.</div></div>
+      <div class="glos-item" id="g-psfit"><div class="glos-term">Problem–solution clarity</div><div class="glos-def">How clear it is, in the first few seconds, why your solution matters. If it isn't understood, everything else loses force.</div></div>
+      <div class="glos-item" id="g-recompra"><div class="glos-term">Repeat purchase</div><div class="glos-def">A customer buying from you again: the cheapest profitability engine you have.</div></div>
+      <div class="glos-item" id="g-roas"><div class="glos-term">ROAS</div><div class="glos-def">Return on Ad Spend: how many dollars in sales you generate for each dollar of advertising.</div></div>
+      <div class="glos-item" id="g-sprint"><div class="glos-term">Sprint</div><div class="glos-def">A short block of work (here, two weeks) with a concrete goal and metric.</div></div>
+      <div class="glos-item" id="g-stack"><div class="glos-term">Stack</div><div class="glos-def">The set of tools and platforms you use to run the business.</div></div>
+      <div class="glos-item" id="g-valor"><div class="glos-term">Value proposition</div><div class="glos-def">What changes in the customer's business because of you. It's not what you do; it's the result you produce.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="fbrand">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <path d="M9 24 V17 H23 V14" stroke="#1B1815" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9" cy="24" r="3.6" fill="#1F4D3F"/>
+            <circle cx="23" cy="9" r="5.2" fill="#1F4D3F"/>
+            <circle cx="23" cy="9" r="2.4" fill="#FBF8F2"/>
+            <rect x="22.1" y="7.1" width="1.8" height="3.8" rx="0.9" fill="#1B1815"/>
+          </svg>
+        </span>
+        GT<span class="logo-accent">M</span>AP
+      </div>
+      <p class="fwho">A Growth Marketing audit and GTM Framework system built on chained prompts and ongoing market research, by <b>Juan Pablo Moreno</b>. Unquillo, Córdoba, Argentina.</p>
+    </div>
+    <div class="fcontact">
+      <a href="mailto:juangtmeng@gmail.com">juangtmeng@gmail.com</a><br>
+      <a href="#form">Find your starting point →</a>
+    </div>
+  </div>
+  <div class="wrap"><p class="foot-note">© <span id="year"></span> GTMAP · Chained prompts · Ongoing research · Automatic validation</p></div>
+</footer>
+
+<script>
+/* ====== CONFIG — editá esto ====== */
+// URL del Apps Script (la deployment nueva que ya funciona).
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzTsAzNH8hG18m3sCDlu15-L4UTJ5Pg3akbv4vPo0bDixznsoWIBpGijq97PyP1SafYQw/exec";
+// Próximo paso del funnel: index → (diagnóstico inline) → cuestionario → pago.
+const NEXT_URL   = "cuestionario.html";
+// Worker de Cloudflare (proxy del teaser/diagnóstico con CORS).
+const WORKER_URL = "https://mp-checkout.juangtmeng.workers.dev";
+/* ================================= */
+
+// Markdown mínimo → HTML (para el diagnóstico inline)
+function mdToHtml(md){
+  const esc = x => x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const lines = md.split('\n'); let html='', inList=false;
+  for (let raw of lines){
+    const line = raw.trim();
+    if(!line){ if(inList){html+='</ul>';inList=false;} continue; }
+    if(/^#{1,3}\s/.test(line)){ if(inList){html+='</ul>';inList=false;} html+='<h2>'+esc(line.replace(/^#{1,3}\s/,''))+'</h2>'; }
+    else if(/^[-*]\s/.test(line)){ if(!inList){html+='<ul>';inList=true;} html+='<li>'+esc(line.replace(/^[-*]\s/,''))+'</li>'; }
+    else { if(inList){html+='</ul>';inList=false;} html+='<p>'+esc(line)+'</p>'; }
+  }
+  if(inList)html+='</ul>';
+  return html.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* scroll reveal */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* Ciudad/zona: solo visible y obligatoria para PYME / Negocio local */
+const tipoSel = document.getElementById('tipo_empresa');
+const zonaField = document.getElementById('zonaField');
+const zonaInput = document.getElementById('zona');
+tipoSel.addEventListener('change', ()=>{
+  const esPyme = /pyme|local/i.test(tipoSel.value);
+  zonaField.style.display = esPyme ? 'block' : 'none';
+  if(esPyme){ zonaInput.setAttribute('required',''); }
+  else { zonaInput.removeAttribute('required'); zonaInput.value=''; }
+});
+
+/* form submit → Apps Script (Google Sheet) */
+const form   = document.getElementById('auditForm');
+const thanks = document.getElementById('thanks');
+const errMsg = document.getElementById('errMsg');
+
+form.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  errMsg.style.display='none';
+
+  if(!form.checkValidity()){
+    form.reportValidity();
+    return;
+  }
+
+  const btn = form.querySelector('button[type=submit]');
+  const original = btn.innerHTML;
+  btn.innerHTML = 'Sending…';
+  btn.disabled = true;
+
+  const fd = new FormData(form);
+  // session_id único que viaja por todo el funnel (preview → cuestionario → pago)
+  const sessionId = (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : 'sid-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+
+  // Payload con los nombres que espera Apps Script (procesarEntrada → guardarSesion)
+  const payload = {
+    type: 'entrada',
+    lang: 'en',
+    sessionId,
+    url:     fd.get('sitio_web') || '',
+    vertical:fd.get('tipo_empresa') || '',
+    modelo:  fd.get('modelo_comercial') || '',
+    ciudad:  fd.get('zona') || '',
+    nombre:  fd.get('nombre') || '',
+    email:   fd.get('email') || '',
+    rol:     fd.get('rol') || ''
+  };
+
+  try{
+    if(SCRIPT_URL && !SCRIPT_URL.startsWith('PEGÁ')){
+      // no-cors + text/plain: escribe la fila sin disparar preflight CORS.
+      await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors',
+        headers:{'Content-Type':'text/plain'}, body: JSON.stringify(payload) });
+    } else {
+      await new Promise(r=>setTimeout(r,600));
+    }
+    form.style.display='none';
+    thanks.classList.add('show');
+
+    // Botón continuar → cuestionario, con todos los params
+    const qs = new URLSearchParams({
+      session_id: sessionId, url: payload.url, vertical: payload.vertical,
+      modelo: payload.modelo, nombre: payload.nombre, email: payload.email, ciudad: payload.ciudad
+    });
+    document.getElementById('exContinue').href = NEXT_URL + '?' + qs.toString();
+
+    // Generar el diagnóstico inicial inline (vía Worker /teaser)
+    try{
+      const tq = new URLSearchParams({ url: payload.url, vertical: payload.vertical, lang: 'en' });
+      const r = await fetch(WORKER_URL + '/teaser?' + tq.toString());
+      const d = await r.json();
+      if(d && d.teaser){ document.getElementById('exBody').innerHTML = mdToHtml(d.teaser); }
+      else { throw new Error('sin teaser'); }
+    }catch(e){
+      document.getElementById('exBody').innerHTML =
+        '<p>We could not generate the initial diagnosis right now, but you can continue to the questionnaire to generate your full report.</p>';
+    }
+    document.getElementById('exLoading').style.display='none';
+    document.getElementById('exResult').style.display='block';
+  }catch(err){
+    console.error(err);
+    btn.innerHTML = original;
+    btn.disabled = false;
+    errMsg.textContent = 'We could not submit the form. Please try again or email us.';
+    errMsg.style.display='block';
+  }
+});
+</script>
+</body>
+</html>
